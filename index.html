@@ -1,0 +1,57 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Parivar Mart Stock Manager</title>
+</head>
+<body>
+  <h2>Parivar Mart Stock Manager</h2>
+
+  <input id="sku" placeholder="SKU">
+  <input id="name" placeholder="Name">
+  <input id="stock" type="number" placeholder="Stock">
+  <button onclick="addProduct()">Add</button>
+
+  <table border="1" cellpadding="5" style="margin-top:10px;">
+    <thead>
+      <tr><th>SKU</th><th>Name</th><th>Stock</th><th>Actions</th></tr>
+    </thead>
+    <tbody id="list"></tbody>
+  </table>
+
+  <script>
+    let products = []
+
+    function render(){
+      document.getElementById('list').innerHTML = products.map((p,i)=>`
+        <tr>
+          <td>${p.sku}</td>
+          <td>${p.name}</td>
+          <td>${p.stock}</td>
+          <td>
+            <button onclick="increase(${i})">+1</button>
+            <button onclick="decrease(${i})">-1</button>
+            <button onclick="del(${i})">Delete</button>
+          </td>
+        </tr>
+      `).join('')
+    }
+
+    function addProduct(){
+      const sku=document.getElementById('sku').value.trim()
+      const name=document.getElementById('name').value.trim()
+      const stock=Number(document.getElementById('stock').value) || 0
+      if(!sku || !name){ alert('Enter SKU & Name'); return }
+      products.push({sku,name,stock})
+      render()
+      document.getElementById('sku').value=""
+      document.getElementById('name').value=""
+      document.getElementById('stock').value=""
+    }
+
+    function increase(i){ products[i].stock++; render() }
+    function decrease(i){ if(products[i].stock>0) products[i].stock--; render() }
+    function del(i){ products.splice(i,1); render() }
+  </script>
+</body>
+</html>
